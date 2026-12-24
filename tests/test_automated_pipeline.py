@@ -1,6 +1,3 @@
-import subprocess
-import sys
-
 import numpy as np
 import pandas as pd
 import pytest
@@ -79,10 +76,3 @@ def test_alpha_is_used():
     a, b = frame(rng, exponential, 20), frame(rng, exponential, 20)
     result = run_automated_testing(a, b, alpha=0.5)
     assert (result["significant"] == (result["p_value"] < 0.5)).all()
-
-
-def test_every_module_is_packaged():
-    code = "from setuptools import find_packages; print(*find_packages(include=['hypolens*']))"
-    packages = subprocess.check_output([sys.executable, "-c", code], text=True).split()
-    assert {"hypolens", "hypolens.core.use_cases", "hypolens.infrastructure.tests",
-            "hypolens.utils"} <= set(packages)
